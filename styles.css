@@ -893,25 +893,76 @@ h2 em {
 }
 
 .contact-phone {
-  font-family: var(--serif);
-  font-size: 34px;
   display: inline-flex;
-  gap: 20px;
   align-items: center;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--gold);
-  margin: 8px 0 24px;
-  transition: color 0.2s;
+  gap: 16px;
+  padding: 14px 20px 14px 14px;
+  margin: 10px 0 26px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(23, 43, 32, 0.14);
+  border-left: 3px solid var(--gold);
+  box-shadow: 0 8px 24px rgba(23, 43, 32, 0.05);
+  transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), background 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 
 .contact-phone:hover {
-  color: #4f6948;
+  transform: translateY(-2px);
+  background: #fff;
+  border-color: var(--gold);
+  box-shadow: 0 12px 28px rgba(23, 43, 32, 0.1);
 }
 
-.contact-phone span {
+.phone-badge {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: var(--forest);
+  color: var(--gold-light);
+  flex-shrink: 0;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.contact-phone:hover .phone-badge {
+  background: var(--gold);
+  color: var(--forest);
+}
+
+.phone-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.phone-meta small {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.phone-meta strong {
+  font-family: var(--sans);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  color: var(--forest);
+}
+
+.phone-arrow {
   font-family: var(--sans);
   font-size: 16px;
-  color: #6f7c58;
+  color: #8b7a52;
+  margin-left: 10px;
+  transition: transform 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.contact-phone:hover .phone-arrow {
+  transform: translate(2px, -2px);
+  color: var(--forest);
 }
 
 .contact-actions {
@@ -1720,7 +1771,15 @@ h2 em {
     padding: 24px;
   }
   .contact-phone {
-    font-size: 30px;
+    width: 100%;
+    justify-content: flex-start;
+    padding: 12px 16px 12px 12px;
+  }
+  .phone-meta strong {
+    font-size: 20px;
+  }
+  .phone-arrow {
+    margin-left: auto;
   }
   .booking-steps {
     grid-template-columns: 1fr;
