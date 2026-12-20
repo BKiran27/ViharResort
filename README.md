@@ -85,12 +85,14 @@ If you deploy to a custom domain, update the URL in:
 
 ## Important Note for the Client
 
-### Upgrade Photo Resolution
-The current images in `assets/` are `320×180` thumbnails. For razor-sharp display on desktop and retina screens, replace them with high-resolution originals (`1600×900` or larger, WebP recommended) using the exact same filenames:
-- `assets/hero-gateway.webp`
-- `assets/garden-cottages.webp`
-- `assets/poolside.webp`
-- `assets/plantation.webp`
+### Media Assets
+All four resort photographs in `assets/` are optimized high-resolution WebP images:
+- `assets/hero-gateway.webp` (`1024×576`)
+- `assets/plantation.webp` (`1024×576`)
+- `assets/garden-cottages.webp` (`1280×720`)
+- `assets/poolside.webp` (`1280×720`)
+
+To swap in new photography later, replace any file with a matching filename (`16:9` aspect ratio recommended) and push to `main`.
 
 ### Booking & Content Policy
 - The enquiry form **does not** check live room availability, collect payments, or issue automatic booking confirmations. All stays are confirmed directly by the resort team via phone or WhatsApp.
@@ -109,7 +111,7 @@ The current images in `assets/` are `320×180` thumbnails. For razor-sharp displ
 
 ## Maintenance Checklist
 
-- [ ] Enable **GitHub Pages → Deploy from a branch → `gh-pages`** in repository settings.
-- [ ] Replace `assets/*.webp` with high-resolution resort photographs when ready.
+- [x] Enable **GitHub Pages → Deploy from a branch → `gh-pages`** in repository settings.
+- [x] Upgrade `assets/*.webp` to crisp HD resort photographs.
 - [ ] Add verified room rates, check-in/out times, and email address (optional).
 - [ ] Update `sitemap.xml` `<lastmod>` date whenever major content changes are made.
