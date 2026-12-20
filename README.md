@@ -1,36 +1,115 @@
-# Vihar Agriculture Resort — Website
+# Vihar Agriculture Resort
 
-A responsive, luxury-inspired static website for Vihar Agriculture Resort, Hakkalapura, Gundlupet, Karnataka.
+A responsive, editorial-style static website for **Vihar Agriculture Resort** in Hakkalapura, Gundlupet, Karnataka — built with zero frameworks, fast load times, accessible interactions, and direct WhatsApp & phone enquiry flows.
 
-## Included
-- Responsive desktop, tablet and mobile layouts
-- Resort story, stay section, property highlights and interactive photo gallery
-- Mobile navigation, scroll reveals and accessible gallery lightbox
-- Click-to-call, WhatsApp contact links and Google Maps directions
-- Enquiry form that validates visitor details and prepares a WhatsApp message
-- Local SEO metadata, Open Graph tags, Resort structured data, robots.txt and sitemap.xml
-- GitHub Actions workflow for automatic GitHub Pages deployment
+> **Live URL (after enabling GitHub Pages):** https://bkiran27.github.io/ViharResort/
 
-## Booking note
-The enquiry form sends details to WhatsApp. It does not check live room availability, take payments or confirm reservations. The resort team must confirm availability and booking directly.
+---
 
-## Run locally
-Use Python from the repository root:
+## Highlights & Features
+
+- **Editorial Resort Design** — Forest green, warm cream, and muted gold palette with `Italiana` display serif and `DM Sans` body typography.
+- **Fully Responsive** — Tailored layouts for desktop, tablet, and mobile screens with a collapsible mobile navigation menu.
+- **Interactive Photo Gallery** — Responsive grid with an accessible lightbox dialog supporting image captions, counter (`1 / 4`), Previous/Next controls, and keyboard navigation (`ArrowLeft`, `ArrowRight`, `Escape`).
+- **Direct WhatsApp Enquiry Flow** — Validated enquiry form (name, preferred arrival date, guests, visit type, optional notes) that formats a clean WhatsApp message and includes a one-click **Copy message** fallback.
+- **Location Card & One-Click Copy** — Styled map card with Google Maps directions link and a **Copy address** button.
+- **Accessibility & Motion Polish** — Skip-to-content link, `aria-expanded` / `aria-live` support, keyboard focus rings, scroll progress bar, active section highlighting, and `prefers-reduced-motion` support.
+- **SEO & Social Sharing** — Meta description, canonical URL, Open Graph tags, Twitter Card tags, JSON-LD `Resort` structured data, `robots.txt`, `sitemap.xml`, and a branded `404.html`.
+- **Automated Deployment** — GitHub Actions workflow publishes the site cleanly to the `gh-pages` branch on every push to `main`.
+
+---
+
+## Project Structure
+
+```text
+ViharResort/
+├── index.html                    # Main landing page & structured data
+├── 404.html                      # Branded fallback page for broken URLs
+├── styles.css                    # Readable, responsive stylesheet
+├── script.js                     # Navigation, lightbox, enquiry form & copy helpers
+├── robots.txt                    # Search engine crawling instructions
+├── sitemap.xml                   # XML sitemap with canonical URL
+├── .nojekyll                     # Ensures GitHub Pages serves files as-is
+├── assets/
+│   ├── favicon.svg               # Vector leaf brand mark icon
+│   ├── hero-gateway.webp         # Entrance photo
+│   ├── garden-cottages.webp      # Cottages photo
+│   ├── poolside.webp             # Swimming pool & pavilion photo
+│   └── plantation.webp           # Banana plantation pathway photo
+└── .github/workflows/deploy.yml  # GitHub Pages publishing workflow
+```
+
+---
+
+## Run Locally
+
+No build step or package installation is required. From the repository root:
 
 ```bash
 python -m http.server 8000
 ```
 
-Open http://localhost:8000.
+Then open **http://localhost:8000** in your browser.
 
-## Publish
-The repository deploys on pushes to main using GitHub Actions. In GitHub, open Settings → Pages and set the source to GitHub Actions if it is not already selected. Check the Actions tab for the deployment result.
+---
 
-Expected public URL: https://bkiran27.github.io/ViharResort/
+## Hosting & Deployment
 
-## Business information
-- Name: Vihar Agriculture Resort
-- Phone: +91 95384 24646
-- Address: Hakkalapura, Begur, Mysore–Ooty Highway, Gundlupet Taluk, Chamarajanagar District, Karnataka 571109, India.
+### GitHub Pages (Recommended — Pre-configured)
 
-Room rates, live availability, check-in/out times, policies and other facilities are not claimed because verified details were not provided.
+Every push to `main` runs `.github/workflows/deploy.yml`, which builds `_site/` and force-pushes it to the `gh-pages` branch.
+
+To make the site live (one-time setup):
+
+1. Open your repository on GitHub: **Settings → Pages**.
+2. Under **Build and deployment → Source**, choose **Deploy from a branch**.
+3. Select Branch: **`gh-pages`** and Folder: **`/ (root)`**, then click **Save**.
+4. Wait ~1–2 minutes and visit: **https://bkiran27.github.io/ViharResort/**
+
+> **Why this matters:** The workflow publishes to the `gh-pages` branch (not the GitHub Actions Pages artifact source). Selecting `gh-pages` in Settings → Pages prevents a `404` on the live URL.
+
+### Alternative Static Hosts
+
+Because this is a pure HTML/CSS/JS site, you can also deploy it with zero build command on:
+
+- **Netlify** — Connect the repo, leave build command empty, publish directory `.`.
+- **Vercel** — Import the repo with Framework Preset: `Other`, Output Directory: `.`.
+- **Cloudflare Pages** — Connect the repo, leave build command empty, output directory `.`.
+
+If you deploy to a custom domain, update the URL in:
+- `index.html` (`canonical`, `og:url`, `og:image`, `twitter:image`, and JSON-LD `url`/`image`)
+- `robots.txt` (`Sitemap:`)
+- `sitemap.xml` (`<loc>`)
+
+---
+
+## Important Note for the Client
+
+### Upgrade Photo Resolution
+The current images in `assets/` are `320×180` thumbnails. For razor-sharp display on desktop and retina screens, replace them with high-resolution originals (`1600×900` or larger, WebP recommended) using the exact same filenames:
+- `assets/hero-gateway.webp`
+- `assets/garden-cottages.webp`
+- `assets/poolside.webp`
+- `assets/plantation.webp`
+
+### Booking & Content Policy
+- The enquiry form **does not** check live room availability, collect payments, or issue automatic booking confirmations. All stays are confirmed directly by the resort team via phone or WhatsApp.
+- Room rates, check-in/out timings, cancellation policies, and extra amenities are intentionally omitted until verified details are provided by the resort owner.
+
+---
+
+## Business Details
+
+- **Name:** Vihar Agriculture Resort
+- **Phone / WhatsApp:** [+91 95384 24646](tel:+919538424646)
+- **Address:** Hakkalapura, Begur, Mysore–Ooty Highway, Gundlupet Taluk, Chamarajanagar District, Karnataka 571109, India
+- **Maps:** [Open in Google Maps](https://www.google.com/maps/search/?api=1&query=Vihar+Agriculture+Resort%2C+Hakkalapura%2C+Begur%2C+Gundlupet%2C+Karnataka+571109)
+
+---
+
+## Maintenance Checklist
+
+- [ ] Enable **GitHub Pages → Deploy from a branch → `gh-pages`** in repository settings.
+- [ ] Replace `assets/*.webp` with high-resolution resort photographs when ready.
+- [ ] Add verified room rates, check-in/out times, and email address (optional).
+- [ ] Update `sitemap.xml` `<lastmod>` date whenever major content changes are made.
