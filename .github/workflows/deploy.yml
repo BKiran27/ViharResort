@@ -1,4 +1,4 @@
-name: Deploy Vihar Agriculture Resort to GitHub Pages
+name: Deploy Vihar Resort website to GitHub Pages
 
 on:
   push:
@@ -23,18 +23,14 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-
-      - name: Prepare website files
-        run: |
-          mkdir -p _site
-          unzip -q vihar-site-release.zip -d _site
-          test -f _site/index.html
-
-      - name: Upload Pages artifact
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Upload website files
         uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
-
-      - name: Deploy to GitHub Pages
+          path: .
+      - name: Publish website
         id: deployment
         uses: actions/deploy-pages@v4
